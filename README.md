@@ -1,8 +1,8 @@
 # GPT代码生成视频技能包
 
-> **GPT、Claude、Gemini 全平台都适用！**  
+> **GPT、Claude、Gemini、Muse 全平台都适用！**  
 > 一站式 **AI 编程做视频、视频逆向拆解反推提示词与纯代码动画导演 Agent Skill** —— 全量收录 **662 个开源 AI 视频技能与工具包**、**10 大官方分类手册**、**16 项端到端实测基准**，并深度内嵌融合 **视频逆向拆解与提示词反推源码（源自 `rea-video` + 开放 `VIDEO.md` 规范）**、**零依赖本地切镜抽帧/检索脚本**与**纯代码自主出片导演 SOP**。  
-> 完整兼容 **GPT（Codex / ChatGPT）**、**Claude（Claude Code / Claude Desktop）**、**Gemini（Antigravity / Gemini CLI）** 以及 Cursor / Windsurf 等主流 AI 编程助手。
+> 完整兼容 **GPT（Codex / ChatGPT）**、**Claude（Claude Code / Claude Desktop）**、**Gemini（Antigravity / Gemini CLI）**、**Muse** 以及 Cursor / Windsurf 等主流 AI 编程助手。
 
 ---
 
@@ -15,7 +15,7 @@
    - 完整内嵌 **11 类底层画面分类法**（实拍 / 影视片段 / AI 视频 / 数字人 / 3D / 2D 动画 / 定格 / 代码渲染 / 录屏 / 静图推拉 / 静帧）、**7 类实拍 AI 二次加工检测**、**12 组易混画面对照**与**10 类转场及声音来源判别规范**。
    - **直接反推三类高可用视频提示词**：
      - **AI 文生图 / 图生视频 Prompt**（`image_prompt` + 中英双语 `video_prompt`，带角色/场景 `cast` 锁定、多镜头合并生成单元、首帧精简运动描写与包装层隔离）；
-     - **纯代码动画复刻规格**（精确到原片 `@帧号` 的节奏表、配色 Hex、元素层级与缓动曲线，可直接交由 GPT / Claude / Gemini 写 Canvas / Remotion / HyperFrames 代码还原）；
+     - **纯代码动画复刻规格**（精确到原片 `@帧号` 的节奏表、配色 Hex、元素层级与缓动曲线，可直接交由 GPT / Claude / Gemini / Muse 写 Canvas / Remotion / HyperFrames 代码还原）；
      - **换主体二创改编模板**（`intent.yaml` + `adapt` 物理动作合理性校验，换产品/换主角不穿帮）。
 2. **全量 662 个开源视频技能按类路由与选型**
    - 覆盖 10 大官方视频赛道，每条技能均包含中文简介、英文原简介、GitHub 直链、星数、语言、开源协议、安全评级与端到端实测标签。
@@ -113,12 +113,12 @@
 
 ## 快速安装与使用
 
-### 1. 安装为本地 AI Agent Skill（GPT / Claude / Gemini 通用）
+### 1. 安装为本地 AI Agent Skill（GPT / Claude / Gemini / Muse 通用）
 
-本技能包采用标准 `SKILL.md` 规范，**GPT、Claude、Gemini 都适用**。将本仓库克隆到对应平台的技能目录即可生效：
+本技能包采用标准 `SKILL.md` 规范，**GPT、Claude、Gemini、Muse 都适用**。将本仓库克隆到对应平台的技能目录即可生效：
 
 ```bash
-# Gemini / Antigravity / 通用 .agents 规范
+# Gemini / Antigravity / Muse / 通用 .agents 规范
 git clone https://github.com/zhenbai123/GPT-code-video-skills.git ~/.agents/skills/video-code-studio
 
 # Claude（Claude Code / Claude Desktop）
