@@ -1,81 +1,81 @@
 # GPT代码生成视频技能包
 
 > **GPT、Claude、Gemini 全平台都适用！**  
-> 一站式 **AI 编程做视频与纯代码动画导演 Agent Skill** —— 全量收录并结构化整理 **662 个开源 AI 视频技能与工具包**、**10 大官方分类手册**、**16 项端到端同题实测基准**，以及**零依赖本地检索脚本**与**纯代码自主出片导演 SOP**。  
+> 一站式 **AI 编程做视频、视频逆向拆解反推提示词与纯代码动画导演 Agent Skill** —— 全量收录 **662 个开源 AI 视频技能与工具包**、**10 大官方分类手册**、**16 项端到端实测基准**，并深度内嵌融合 **视频逆向拆解与提示词反推源码（源自 `rea-video` + 开放 `VIDEO.md` 规范）**、**零依赖本地切镜抽帧/检索脚本**与**纯代码自主出片导演 SOP**。  
 > 完整兼容 **GPT（Codex / ChatGPT）**、**Claude（Claude Code / Claude Desktop）**、**Gemini（Antigravity / Gemini CLI）** 以及 Cursor / Windsurf 等主流 AI 编程助手。
 
 ---
 
 ## 核心功能介绍
 
-本技能包（主技能名：`video-code-studio`）采用 **渐进式披露（Progressive Disclosure）** 架构，将 662 个项目的海量信息拆分为轻量主入口、10 份分类手册、结构化 JSON 词库与本地 CLI 工具，避免挤占上下文窗口，核心提供四大能力：
+本技能包（主技能名：`video-code-studio`）采用 **渐进式披露（Progressive Disclosure）** 架构，将海量行业知识、逆向拆解源码与工程脚本清晰分层，既不浪费上下文 Token，又能在任意 AI 编程助手中即装即用，核心提供 **五大能力**：
 
-1. **全量 662 技能按类检索与智能路由**
-   - 完整覆盖纯代码视频渲染框架、产品宣传片、科普讲解、自动剪辑、竖屏短视频、数字人、动画短片、Logo 动效、剧本拉片与音乐视频 10 大领域。
-   - 每条记录均包含中文功能说明、英文原简介、GitHub 直链、实时快照星数、开发语言、开源协议与安全评级。
-2. **双模式执行工作流**
-   - **模式 A（开源 Skill 精准选型与复用）**：按场景、语言、星数与安全评级秒速筛选候选技能，对比实测耗时与观感，安全吸收目标仓库的 `SKILL.md` 与镜头配方。
-   - **模式 B（零依赖纯代码自主导演成片 SOP）**：无需外部付费视频模型，内置 6 步闭环流程——参数契约锁定 → 技术栈选型（Canvas 2D / Remotion / Manim / Three.js）→ 多幕分镜表 → 关键帧视觉自检 → 程序化配乐/音效或 TTS 对轨 → `ffmpeg` 封装与 `ffprobe` 终验。
-3. **内置零依赖本地检索 CLI（`scripts/query_skills.py`）**
-   - 仅依赖系统 Python 3，无需安装任何第三方库，支持按分类、中英文多关键词、最低 Star、编程语言、实测标签与安全等级毫秒级筛选，支持输出 Markdown 表格、详情或 JSON。
-4. **安全评级护栏（`SAFE` vs `CAUTION`）**
-   - 全库 662 个技能中：`SAFE` 共 **640** 个，`CAUTION` 共 **22** 个。
-   - 主技能指令明确约束 Agent 优先推荐 `SAFE` 仓库，并在遇到 `CAUTION` 级仓库时主动告警、禁止未经人工确认自动执行远程或安装脚本。
+1. **视频逆向拆解与「反推视频提示词」（深度内嵌 `rea-video` 技能源码）**
+   - 输入任意一条参考视频（MP4 / MOV 等），即可通过内置的零依赖探针脚本 `scripts/reverse_video_probe.py` 自动完成**元数据检测 → 智能切镜 → 生成全片故事板 `storyboard.jpg` 与逐镜首中尾三联帧 `shots/shot_XXX.jpg` → 响度/静音检测 → 输出标准 `VIDEO.md` 拆片骨架**。
+   - 完整内嵌 **11 类底层画面分类法**（实拍 / 影视片段 / AI 视频 / 数字人 / 3D / 2D 动画 / 定格 / 代码渲染 / 录屏 / 静图推拉 / 静帧）、**7 类实拍 AI 二次加工检测**、**12 组易混画面对照**与**10 类转场及声音来源判别规范**。
+   - **直接反推三类高可用视频提示词**：
+     - **AI 文生图 / 图生视频 Prompt**（`image_prompt` + 中英双语 `video_prompt`，带角色/场景 `cast` 锁定、多镜头合并生成单元、首帧精简运动描写与包装层隔离）；
+     - **纯代码动画复刻规格**（精确到原片 `@帧号` 的节奏表、配色 Hex、元素层级与缓动曲线，可直接交由 GPT / Claude / Gemini 写 Canvas / Remotion / HyperFrames 代码还原）；
+     - **换主体二创改编模板**（`intent.yaml` + `adapt` 物理动作合理性校验，换产品/换主角不穿帮）。
+2. **全量 662 个开源视频技能按类路由与选型**
+   - 覆盖 10 大官方视频赛道，每条技能均包含中文简介、英文原简介、GitHub 直链、星数、语言、开源协议、安全评级与端到端实测标签。
+3. **零依赖纯代码自主导演成片 SOP（6 步闭环）**
+   - 无需任何付费视频生成 API，内置从参数契约、Canvas / Remotion / Manim / Three.js 选型、分镜编排、**关键帧视觉自检**、NumPy 程序化立体声配乐/音效对轨，到 `ffmpeg` 并行封装与 `ffprobe` 终验的完整成片流程。
+4. **双内置零依赖 Python 3 CLI 工具**
+   - `scripts/query_skills.py`：毫秒级按分类、中英文多关键词、星数、语言、实测标签与安全等级检索全部 662 个技能；
+   - `scripts/reverse_video_probe.py`：仅需系统 `python3` + `ffmpeg`/`ffprobe`，一键生成参考视频故事板、逐镜三联关键帧与 `VIDEO.md` 提示词反推骨架。
+5. **安全评级护栏（`SAFE` vs `CAUTION`）**
+   - 全库 662 个技能中：`SAFE` 共 **640** 个，`CAUTION` 共 **22** 个。主指令强制优先推荐 `SAFE`，遇到 `CAUTION` 明确告警且未经人工确认禁止自动执行脚本。
 
 ---
 
-## 10 大视频技能分类与功能详解
+## 10 大视频技能分类与专项反推手册
 
-### 分类总览表
+### 分类与专项源码总览表
 
-| 序号 | 分类 ID | 分类名称 | 数量 | 核心适用场景 | 完整分类手册 |
+| 序号 | 分类 / 模块 | 名称 | 数量 / 内容 | 核心适用场景 | 完整手册 |
 |---:|---|---|---:|---|---|
-| 1 | `general` | 🧱 框架与通用工具包 | 122 | 底层纯代码视频渲染引擎、多管线导演框架与通用视频工具包 | [01-general-frameworks.md](./references/01-general-frameworks.md) |
-| 2 | `promo` | 📣 产品宣传与演示 | 123 | SaaS/App 发布片、商业广告、功能演示与 Landing Page 动效片 | [02-promo-and-demos.md](./references/02-promo-and-demos.md) |
-| 3 | `explainer` | 🎓 讲解科普 | 116 | 科普解说、论文/代码仓库转视频、Vox 风格信息图与旁白课程 | [03-explainers.md](./references/03-explainers.md) |
-| 4 | `editing` | ✂️ 剪辑与后期 | 76 | 已有素材自动粗剪、去静音口癖、字幕特效、B-roll 配对与剪映联动 | [04-editing.md](./references/04-editing.md) |
-| 5 | `shorts` | 📱 短视频与口播 | 93 | 抖音/小红书/Reels/Shorts 9:16 竖屏爆款、火柴人动画与口播切片 | [05-shorts-and-social.md](./references/05-shorts-and-social.md) |
-| 6 | `avatar` | 🧑‍💼 数字人 | 11 | 虚拟主播、AI 数字人口播、口型同步（Lip-Sync）与虚拟形象驱动 | [06-avatars.md](./references/06-avatars.md) |
-| 7 | `story` | 📖 故事与动画 | 44 | 2D/3D 动画短片、手绘卡通、AI 漫剧、多镜头连贯短剧与电影感叙事 | [07-stories-and-animation.md](./references/07-stories-and-animation.md) |
-| 8 | `motion` | 🎞 动效与 Logo | 45 | Logo 演绎、片头标题、动态排版、Lottie/SVG 微动效与 GIF 工厂 | [08-motion-graphics.md](./references/08-motion-graphics.md) |
-| 9 | `craft` | 📝 剧本与学习 | 10 | 编剧脚本创作、爆款视频逐帧拉片拆解、镜头语言逆向复刻 | [09-scripts-and-learning.md](./references/09-scripts-and-learning.md) |
-| 10 | `music` | 🎵 音乐视频 | 22 | 代码驱动 MV、节拍卡点同步、歌词动画、黑胶视觉与手绘音乐短片 | [10-music-videos.md](./references/10-music-videos.md) |
+| 0 | `benchmark` | 🧪 端到端实测基准 | 16 项实测 + 4 标杆 | 16 个头部 Skill 同题耗时、有声/无声与视觉观感实测对比 | [00-benchmarks-and-opus-showcase.md](./references/00-benchmarks-and-opus-showcase.md) |
+| 1 | `general` | 🧱 框架与通用工具包 | 122 个 | 底层纯代码视频渲染引擎、多管线导演框架与通用视频工具包 | [01-general-frameworks.md](./references/01-general-frameworks.md) |
+| 2 | `promo` | 📣 产品宣传与演示 | 123 个 | SaaS/App 发布片、商业广告、功能演示与 Landing Page 动效片 | [02-promo-and-demos.md](./references/02-promo-and-demos.md) |
+| 3 | `explainer` | 🎓 讲解科普 | 116 个 | 科普解说、论文/代码仓库转视频、Vox 风格信息图与旁白课程 | [03-explainers.md](./references/03-explainers.md) |
+| 4 | `editing` | ✂️ 剪辑与后期 | 76 个 | 已有素材自动粗剪、去静音口癖、字幕特效、B-roll 配对与剪映联动 | [04-editing.md](./references/04-editing.md) |
+| 5 | `shorts` | 📱 短视频与口播 | 93 个 | 抖音/小红书/Reels/Shorts 9:16 竖屏爆款、火柴人动画与口播切片 | [05-shorts-and-social.md](./references/05-shorts-and-social.md) |
+| 6 | `avatar` | 🧑‍💼 数字人 | 11 个 | 虚拟主播、AI 数字人口播、口型同步（Lip-Sync）与虚拟形象驱动 | [06-avatars.md](./references/06-avatars.md) |
+| 7 | `story` | 📖 故事与动画 | 44 个 | 2D/3D 动画短片、手绘卡通、AI 漫剧、多镜头连贯短剧与电影感叙事 | [07-stories-and-animation.md](./references/07-stories-and-animation.md) |
+| 8 | `motion` | 🎞 动效与 Logo | 45 个 | Logo 演绎、片头标题、动态排版、Lottie/SVG 微动效与 GIF 工厂 | [08-motion-graphics.md](./references/08-motion-graphics.md) |
+| 9 | `craft` | 📝 剧本与学习 | 10 个 | 编剧脚本创作、爆款视频逐帧拉片拆解、镜头语言逆向复刻 | [09-scripts-and-learning.md](./references/09-scripts-and-learning.md) |
+| 10 | `music` | 🎵 音乐视频 | 22 个 | 代码驱动 MV、节拍卡点同步、歌词动画、黑胶视觉与手绘音乐短片 | [10-music-videos.md](./references/10-music-videos.md) |
+| 11 | `reverse` | 🔍 视频逆向与反推主流程 | 融合源码 | 6 大拆解维度、零依赖/CLI 双路线、看图融合准则、特殊时刻抓帧 | [11-video-reverse-workflow.md](./references/11-video-reverse-workflow.md) |
+| 12 | `taxonomy` | 🧠 11 类画面与声音/素材核查 | 融合源码 | 11 类底层画面、7 类 AI 加工、12 组易混对照、10 类转场与声音判别 | [12-visual-taxonomy-and-audio.md](./references/12-visual-taxonomy-and-audio.md) |
+| 13 | `videomd` | 📋 提示词反推模板与复刻指南 | 融合源码 | `VIDEO.md` 规范、AI/代码三类提示词反推公式、`intent.yaml` 换主体复刻 | [13-videomd-prompt-and-remake.md](./references/13-videomd-prompt-and-remake.md) |
 
 ---
 
 ### 各分类详细功能说明与标杆代表
 
+- **🔍 视频逆向拆解与提示词反推（`references/11..13` + `scripts/reverse_video_probe.py`）**  
+  深度内嵌 `JuneYaooo/rea-video` 逆向工程核心源码：自动识别视频是实拍、影视片段、AI 生成、3D 渲染、2D 动画还是代码模板渲染；严格区分用户真实素材与参考素材；反推可直接投喂 AI 视频模型的中英双语提示词与精确到帧号 `@N` 的纯代码动画复刻规格。
 - **🧱 1. 框架与通用工具包（`general`，122 个）**  
-  面向底层渲染与跨题材视频制作，覆盖 HTML 写视频（`heygen-com/hyperframes`）、React 可编程视频官方技能（`remotion-dev/skills`）、多风格动效技能合集（`iart-ai/motion-skills`）、WebGL/Manim/FFmpeg 编排等基础设施。
+  覆盖 HTML 写视频（`heygen-com/hyperframes`）、React 可编程视频官方技能（`remotion-dev/skills`）、56 合一动效技能集（`iart-ai/motion-skills`）、WebGL/Manim/FFmpeg 编排基础设施。
 - **📣 2. 产品宣传与演示（`promo`，123 个）**  
-  专攻软件发布、产品发布会、功能录屏包装与品牌广告。代表项目包括一镜到底创意流（`feitangyuan/onetake`）、电影感宣传动效（`Tejashmakwana/motionmaxxing`）、插画风套件（`echris6/motion-video-kit`）及归藏产品宣传技能（`op7418/guizang-product-video-skill`）。
+  专攻软件发布、产品宣传片与录屏包装：一镜到底创意流（`feitangyuan/onetake`）、电影感宣传动效（`Tejashmakwana/motionmaxxing`）、插画风套件（`echris6/motion-video-kit`）及归藏产品宣传技能（`op7418/guizang-product-video-skill`）。
 - **🎓 3. 讲解科普（`explainer`，116 个）**  
-  将文章、Git 仓库历史、学术论文或复杂概念自动拆解为带旁白、字幕与进度条的科普片。代表项目包括 Git 历史拍电影（`EverMind-AI/Raven/skills/git-story-film`）、Vox 信息图导演（`Alisa0808/vox-director`）与实测最快有声成片（`vincentsch/explainroo`）。
+  把文章、Git 仓库历史、论文或技术概念转为带旁白、字幕与进度条的科普片：Git 历史拍电影（`EverMind-AI/Raven/skills/git-story-film`）、Vox 信息图导演（`Alisa0808/vox-director`）与实测最快有声成片（`vincentsch/explainroo`）。
 - **✂️ 4. 剪辑与后期（`editing`，76 个）**  
-  聚焦对已有实拍/录屏素材进行智能化后期：对话式剪辑、静音气口剔除、自动加字幕与 B-roll 补帧、导出剪映/达芬奇工程。代表项目有 `FireRedTeam/FireRed-OpenStoryline`、`0xsline/OpenChatCut`、`Agentchengfeng/chengfeng-videocut-skills`、`JimLiu/baocut`。
+  针对已有实拍/录屏素材自动粗剪、去静音口癖、字幕与 B-roll 配对及剪映联动：`FireRedTeam/FireRed-OpenStoryline`、`0xsline/OpenChatCut`、`Agentchengfeng/chengfeng-videocut-skills`、`JimLiu/baocut`。
 - **📱 5. 短视频与口播（`shorts`，93 个）**  
-  针对抖音、小红书、TikTok、YouTube Shorts 优化的竖屏节奏与强留存视觉，涵盖火柴人叙事（`kaomei/stickman-video-director`）、动态排版口播（`artemnovitckii/claude-animation-skills`）与自动化爆款流水线（`adunext/adu-motion-video`、`lumtekvn/lumreels`）。
+  面向抖音、小红书、TikTok、YouTube Shorts 的 9:16 竖屏爆款：火柴人导演（`kaomei/stickman-video-director`）、动态排版口播（`artemnovitckii/claude-animation-skills`）、自动化流水线（`adunext/adu-motion-video`）。
 - **🧑‍💼 6. 数字人（`avatar`，11 个）**  
-  提供数字人主播生成、音频驱动口型同步、虚拟讲解员画中画合成等工作流。代表项目包括 `cclank/lanshu-create-ai-presenter-video`、`heygen-com/skills`、`Upload-Post/avatar-mix`。
+  虚拟主播、数字人口播与口型同步：`cclank/lanshu-create-ai-presenter-video`、`heygen-com/skills`、`Upload-Post/avatar-mix`。
 - **📖 7. 故事与动画（`story`，44 个）**  
-  适合制作完整剧情短片、2D 番剧/手绘卡通与风格化动画。代表项目有 39 种影片风格提示词与样片库（`lemomo-ai/lemo-opuscar`）、35 种艺术画风代码动画（`alchaincyf/huashu-art-motion`）、p5.js 手绘卡通套件（`JohnHeibel/ClaudeAnimationBase`）及日记漫画风动画（`gnipbao/story-to-handdrawn-video`）。
+  剧情短片、2D 番剧/手绘卡通与风格化动画：39 种影片风格提示词与样片库（`lemomo-ai/lemo-opuscar`）、35 种艺术画风代码动画（`alchaincyf/huashu-art-motion`）、p5.js 手绘卡通套件（`JohnHeibel/ClaudeAnimationBase`）。
 - **🎞 8. 动效与 Logo（`motion`，45 个）**  
-  专攻短小精致的高复用视觉组件：Lottie 矢量动效（`diffusionstudio/lottie`）、手绘涂鸦动效（`alexgreensh/anidoodle`）、像素动效（`nolangz/pixel2motion`）、GIF 批量工厂（`WoYun520/gif-factory`）与拼贴 B-roll（`pyang5166/gbro-collage-broll`）。
+  Lottie 矢量动效（`diffusionstudio/lottie`）、涂鸦动效（`alexgreensh/anidoodle`）、像素动效（`nolangz/pixel2motion`）、GIF 批量工厂（`WoYun520/gif-factory`）。
 - **📝 9. 剧本与学习（`craft`，10 个）**  
-  覆盖视频前期筹备与复盘：专业编剧分场技巧（`jtydhr88/screenwriting-skills`）、镜头基准评估（`eternityspring/reelbench-skills`）及爆款视频逆向拉片拆解（`gnipbao/minimax-h3-video-reverse-skill`）。
+  编剧分场（`jtydhr88/screenwriting-skills`）、镜头基准评估（`eternityspring/reelbench-skills`）、爆款逆向拉片（`gnipbao/minimax-h3-video-reverse-skill`）。
 - **🎵 10. 音乐视频（`music`，22 个）**  
-  围绕音画强同步与视觉冲击设计：全代码手绘 MV 源码（`JohnHeibel/PDoomVideo`）、术力口风格 MV 管线（`EGSECDA/vocaloid-style-mv-pipeline`）、古风说唱对战（`10291124jcjc-dotcom/ancient-rap-battle`）与纸质黑胶视觉（`Rain-dust/paper-vinyl`）。
-
----
-
-## 16 项端到端同题实测精选结论
-
-详见 [00-benchmarks-and-opus-showcase.md](./references/00-benchmarks-and-opus-showcase.md)：
-
-- 🥇 **最快出有声非模板成片**：`vincentsch/explainroo`（2.0 分钟，有声，具备独立视觉风格）
-- 🥈 **最强一镜到底创意叙事**：`feitangyuan/onetake`（8.5 分钟，有声，连贯不切镜）
-- 🥉 **最稳 React/TS 自定义底座**：`remotion-dev/skills`（4.5 分钟，渲染稳定，适合明确给定视觉方向的定制设计）
-- 💡 **实用建议**：纯代码定制短片不强制依赖重型框架（如 `hyperframes` 15 秒实测需 23.5 分钟）；简单场景可直接启用本包内置的**纯代码导演 SOP** 高速出片。
+  全代码手绘 MV（`JohnHeibel/PDoomVideo`）、术力口 MV 管线（`EGSECDA/vocaloid-style-mv-pipeline`）、古风说唱对战（`10291124jcjc-dotcom/ancient-rap-battle`）。
 
 ---
 
@@ -83,11 +83,13 @@
 
 ```text
 .
-├── README.md                                   # 项目说明、10大分类与功能总览
-├── SKILL.md                                    # Agent Skill 主指令文件（含路由矩阵与双模式 SOP）
+├── README.md                                   # 项目说明、10大分类、反推提示词能力与安装指引
+├── SKILL.md                                    # Agent Skill 主指令文件（三大模式路由与完整 SOP）
 ├── LICENSE                                     # MIT 开源许可
+├── NOTICE                                      # 第三方开源源码与数据归属声明（Apache-2.0 等）
 ├── scripts/
-│   └── query_skills.py                         # 零依赖 Python 3 本地秒查/筛选工具
+│   ├── query_skills.py                         # 零依赖 Python 3 技能库本地秒查/筛选工具
+│   └── reverse_video_probe.py                  # 零依赖视频切镜、抽帧、音轨探测与 VIDEO.md 生成脚本
 ├── resources/
 │   └── skills_catalog.json                     # 全量 662 条双语结构化技能数据库
 └── references/
@@ -101,7 +103,10 @@
     ├── 07-stories-and-animation.md             # 📖 故事与动画（44）
     ├── 08-motion-graphics.md                   # 🎞 动效与 Logo（45）
     ├── 09-scripts-and-learning.md              # 📝 剧本与学习（10）
-    └── 10-music-videos.md                      # 🎵 音乐视频（22）
+    ├── 10-music-videos.md                      # 🎵 音乐视频（22）
+    ├── 11-video-reverse-workflow.md            # 🔍 视频逆向拆解与提示词反推主流程（融合 rea-video 源码）
+    ├── 12-visual-taxonomy-and-audio.md         # 🧠 11类画面分类法、7类AI加工、转场与声音/素材核查
+    └── 13-videomd-prompt-and-remake.md         # 📋 VIDEO.md 规范、提示词反推模板与多路线复刻指南
 ```
 
 ---
@@ -124,31 +129,28 @@ git clone https://github.com/zhenbai123/GPT-code-video-skills.git ~/.codex/skill
 ```
 
 安装后在对话中直接输入例如：
-- 「帮我从视频技能库里找几个适合做 2D 动漫短片且安全评级为 SAFE 的开源方案」
+- 「帮我拆解这条 `demo.mp4`，判断哪些镜头是 AI 生成的，并**反推每个镜头的视频提示词**和纯代码复刻方案」
+- 「帮我从 662 个技能库里找几个适合做 2D 动漫短片且安全评级为 SAFE 的开源方案」
 - 「使用 `video-code-studio` 纯代码制作一段 30 秒 1080p 60fps 有声科普动画」
 
-### 2. 命令行直接检索全部 662 个技能
+### 2. 命令行直接使用两大内置脚本（零 pip 依赖）
 
 ```bash
-# 查看 10 大分类统计与编程语言分布
+# 检索全部 662 个开源视频技能
 python3 scripts/query_skills.py --stats
-
-# 按分类筛选 SAFE 评级 Top 15
 python3 scripts/query_skills.py -c story --safe-only -n 15
-
-# 中英文多关键词组合搜索（AND 匹配）
 python3 scripts/query_skills.py -q "remotion 剪映" --safe-only
-
-# 查看 16 项端到端实测详情
 python3 scripts/query_skills.py --tested --format detail
 
-# 按最低 Star 导出 JSON
-python3 scripts/query_skills.py -c explainer --min-stars 500 --format json
+# 对本地参考视频自动切镜、抽三联关键帧、生成故事板与 VIDEO.md 提示词反推骨架
+python3 scripts/reverse_video_probe.py ref.mp4 -o out/ref
+# 对某个特效/魔术/转场区间进行 0.1s 高密度抽帧
+python3 scripts/reverse_video_probe.py ref.mp4 -o out/ref --tiles-start 5.0 --tiles-end 7.0 --tiles-every 0.1
 ```
 
 ---
 
-## 数据来源与致谢
+## 开源归属与致谢
 
-- 技能清单、分类体系、实测数据与安全评级整理自开源项目 [zhuyansen/awesome-claude-video-skills](https://github.com/zhuyansen/awesome-claude-video-skills) 及 [Agent Skills Hub (agentskillshub.top)](https://agentskillshub.top/best/claude-video-skills/)（数据快照日期：`2026-12-11`）。
-- 本项目在其基础上进行了全量双语结构化重组、渐进式分类手册拆分、零依赖本地检索引擎封装与纯代码导演 SOP 整合，供个人学习与 AI 视频工作流复用。
+- **662 技能清单、分类体系与 16 项实测基准**整理自 [zhuyansen/awesome-claude-video-skills](https://github.com/zhuyansen/awesome-claude-video-skills) 及 [Agent Skills Hub (agentskillshub.top)](https://agentskillshub.top/best/claude-video-skills/)（快照日期：`2026-12-11`）。
+- **视频逆向拆解、11 类画面分类法、提示词反推规范与开放 `VIDEO.md` 拆片体系**参考并融合自 [JuneYaooo/rea-video](https://github.com/JuneYaooo/rea-video)（Copyright 2026 JuneYaooo，基于 **Apache License 2.0** 开源，详见仓库根目录 [NOTICE](./NOTICE)）。
