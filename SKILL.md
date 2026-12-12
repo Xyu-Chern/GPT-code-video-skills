@@ -9,6 +9,8 @@ description: >-
 
 # Video Code Studio — 个人纯代码视频导演与 662 技能路由库
 
+> **适用平台**：**GPT（Codex / ChatGPT）、Claude（Claude Code）、Gemini（Antigravity / Gemini CLI）均完全适用。**
+
 本技能完整提炼并结构化整合了 [zhuyansen/awesome-claude-video-skills](https://github.com/zhuyansen/awesome-claude-video-skills)（快照日期：`2026-12-11`，共 **662 个**开源视频技能，涵盖 **10 大分类**与 **16 项端到端同题实测**），同时内置「外部 Skill 精准选型」与「零依赖纯代码自主出片」两套可执行工作流。
 
 > **渐进式加载原则**：不要一次性读取所有分类手册。先根据下方「10 大分类路由矩阵」锁定 1–2 个目标分类，或直接运行 [query_skills.py](./scripts/query_skills.py) 精准检索，再按需查阅对应的 `references/*.md` 手册。

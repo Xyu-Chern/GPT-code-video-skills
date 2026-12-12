@@ -1,7 +1,8 @@
 # GPT代码生成视频技能包
 
+> **GPT、Claude、Gemini 全平台都适用！**  
 > 一站式 **AI 编程做视频与纯代码动画导演 Agent Skill** —— 全量收录并结构化整理 **662 个开源 AI 视频技能与工具包**、**10 大官方分类手册**、**16 项端到端同题实测基准**，以及**零依赖本地检索脚本**与**纯代码自主出片导演 SOP**。  
-> 开箱兼容 **Antigravity / Claude Code / Codex / Cursor** 等主流 AI 编程助手。
+> 完整兼容 **GPT（Codex / ChatGPT）**、**Claude（Claude Code / Claude Desktop）**、**Gemini（Antigravity / Gemini CLI）** 以及 Cursor / Windsurf 等主流 AI 编程助手。
 
 ---
 
@@ -107,16 +108,19 @@
 
 ## 快速安装与使用
 
-### 1. 安装为本地 AI Agent Skill
+### 1. 安装为本地 AI Agent Skill（GPT / Claude / Gemini 通用）
 
-将本仓库克隆到你的全局技能目录即可生效：
+本技能包采用标准 `SKILL.md` 规范，**GPT、Claude、Gemini 都适用**。将本仓库克隆到对应平台的技能目录即可生效：
 
 ```bash
-# Antigravity / 通用 .agents 规范
+# Gemini / Antigravity / 通用 .agents 规范
 git clone https://github.com/zhenbai123/GPT-code-video-skills.git ~/.agents/skills/video-code-studio
 
-# 或 Claude Code 技能目录
+# Claude（Claude Code / Claude Desktop）
 git clone https://github.com/zhenbai123/GPT-code-video-skills.git ~/.claude/skills/video-code-studio
+
+# GPT（Codex CLI）
+git clone https://github.com/zhenbai123/GPT-code-video-skills.git ~/.codex/skills/video-code-studio
 ```
 
 安装后在对话中直接输入例如：
