@@ -1,7 +1,7 @@
 ---
 name: video-code-studio
 description: >-
-  全景 AI 编程做视频、视频逆向拆解反推提示词与纯代码动画导演技能（GPT、Claude、Gemini、Muse 全平台都适用；整合 662 个开源视频 Skill、10 大分类手册、16 项实测基准，并深度内嵌融合 rea-video 视频逆向拆解与 VIDEO.md 源码）。
+  全景 AI 编程做视频、视频逆向拆解反推提示词与纯代码动画导演技能（GPT、Claude、Gemini、Muse、豆包、千问、MiniMax 全平台都适用；整合 662 个开源视频 Skill、10 大分类手册、16 项实测基准，并深度内嵌融合 rea-video 视频逆向拆解与 VIDEO.md 源码）。
   当用户需要以下任一任务时激活本技能：(1) 逆向拆解参考视频、判断实拍/AI/3D/2D/代码渲染、反推视频提示词（文生图 Image Prompt / 图生视频 Video Prompt / 纯代码动效规格）或输出 VIDEO.md 复刻方案；
   (2) 使用纯代码（HTML5 Canvas / Remotion / HyperFrames / Manim / Three.js / FFmpeg）生成或渲染 2D/3D 动画、宣传片、科普解说、短视频、动效 Logo 或 MV；
   (3) 根据具体视频需求从 662 个开源 AI 视频技能中按分类、星数、技术栈与安全评级精准选型、检索或对比。
@@ -9,7 +9,7 @@ description: >-
 
 # Video Code Studio — 全景 AI 视频导演、提示词反推与 662 技能路由库
 
-> **适用平台**：**GPT（Codex / ChatGPT）、Claude（Claude Code / Claude Desktop）、Gemini（Antigravity / Gemini CLI）、Muse 全平台都适用！**
+> **适用平台**：**GPT（Codex / ChatGPT）、Claude（Claude Code / Claude Desktop）、Gemini（Antigravity / Gemini CLI）、Muse、豆包、千问（Qwen）、MiniMax 全平台都适用！**
 
 本技能完整整合两大核心开源能力：
 1. **662 技能全景库**（源自 [zhuyansen/awesome-claude-video-skills](https://github.com/zhuyansen/awesome-claude-video-skills) `2026-12-11` 快照，覆盖 **10 大分类**与 **16 项端到端同题实测**）。
